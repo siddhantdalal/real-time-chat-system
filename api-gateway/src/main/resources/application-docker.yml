@@ -1,0 +1,7 @@
+services:
+  auth-service:
+    url: http://auth-service:8081
+  chat-service:
+    url: http://chat-service:8082
+  presence-service:
+    url: http://presence-service:8083
