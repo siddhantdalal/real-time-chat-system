@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+
+jwt:
+  secret: realtime-chat-platform-jwt-secret-key-minimum-256-bits-long-secure
+  expiration-ms: 86400000
+
+services:
+  auth-service:
+    url: http://localhost:8081
+  chat-service:
+    url: http://localhost:8082
+  presence-service:
+    url: http://localhost:8083
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
